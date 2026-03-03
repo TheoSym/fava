@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { onMount } from "svelte";
+  import { untrack } from "svelte";
 
   import { get_query } from "../../api/index.ts";
   import { err, ok, type Result } from "../../lib/result.ts";
@@ -22,22 +22,24 @@
   /** The toggle states of the individual boxes. */
   const is_open: Record<string, boolean> = $state({});
 
-  onMount(() =>
-    searchParams.subscribe(($searchParams) => {
-      const search_query_string = $searchParams.get("query_string") ?? "";
-      // Set the query string to the value from the URL query if that changes (e.g. on navigation).
+  // Set the query string to the value from the URL query if that changes (e.g. on navigation).
+  $effect(() => {
+    const search_query_string = $searchParams.get("query_string") ?? "";
+    untrack(() => {
       if (search_query_string !== query_string) {
         query_string = search_query_string;
         submit();
       }
-    }),
-  );
+    });
+  });
 
-  onMount(() =>
-    filter_params.subscribe(() => {
+  // Re-run all open queries on global filter change.
+  $effect(() => {
+    void $filter_params;
+    untrack(() => {
       rerun_all_open();
-    }),
-  );
+    });
+  });
 
   /** Submit the current query and load the result for it. */
   function submit() {

@@ -34,18 +34,9 @@
       : value;
   }
 
-  let account_filter_value = $state("");
-  let fql_filter_value = $state("");
-  let time_filter_value = $state("");
-  account_filter.subscribe((v) => {
-    account_filter_value = v;
-  });
-  fql_filter.subscribe((v) => {
-    fql_filter_value = v;
-  });
-  time_filter.subscribe((v) => {
-    time_filter_value = v;
-  });
+  let account_filter_value = $derived($account_filter);
+  let fql_filter_value = $derived($fql_filter);
+  let time_filter_value = $derived($time_filter);
 
   /** Set the target we want to navigate to to avoid duplicate navigation. */
   let target: URL | null = null;

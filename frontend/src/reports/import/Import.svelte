@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { onMount } from "svelte";
   import { SvelteMap } from "svelte/reactivity";
 
   import {
@@ -59,7 +58,7 @@
       ? "There are unfinished imports, are you sure you want to continue?"
       : null;
 
-  onMount(() => router.add_interrupt_handler(preventNavigation));
+  $effect(() => router.add_interrupt_handler(preventNavigation));
 
   /**
    * Move the given file to the new file name (and remove from the list).
